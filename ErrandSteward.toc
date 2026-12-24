@@ -3,6 +3,7 @@
 ## Notes: Plan a town run in WoW Forever. Get directions to repairs, vendors, mailboxes and profession trainers as you finish each errand.
 ## Author: Baraius
 ## Version: 0.1.0
+## X-Curse-Project-ID: 1900680
 ## IconTexture: Interface\Icons\INV_Misc_Note_01
 ## AddonCompartmentFunc: ErrandSteward_Open
 ## SavedVariables: ErrandStewardProfilesDB
