@@ -1,0 +1,28 @@
+## Interface: 16001
+## Title: Errand Steward
+## Notes: Plan a town run in WoW Forever. Get directions to repairs, vendors, mailboxes and profession trainers as you finish each errand.
+## Author: Baraius
+## Version: 0.1.0
+## IconTexture: Interface\Icons\INV_Misc_Note_01
+## AddonCompartmentFunc: ErrandSteward_Open
+## SavedVariables: ErrandStewardProfilesDB
+## SavedVariablesPerCharacter: ErrandStewardCharDB
+## OptionalDeps: ForeverGuide, ShortestPathForever, ZygorGuidesViewerForever, ZygorGuidesViewer, QuestieDB, AltSteward, BagSteward, DaylightOutgoingMail, ProfessionSteward, MacroSteward, DaylightUI, EllesmereUI, ForeverForge_UI
+
+Libs\LibStub.lua
+Libs\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1.lua
+Libs\StewardProfiles.lua
+WhatsNew.lua
+Libs\StewardSettings.lua
+CityTrainers.lua
+TrainerPoints.lua
+Consumables.lua
+Mailboxes.lua
+VendorSearch.lua
+Providers.lua
+Places.lua
+Navigation.lua
+Appearance.lua
+Window.lua
+Core.lua

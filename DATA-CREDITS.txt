@@ -1,0 +1,10 @@
+Errand Steward for Forever
+
+The training table is shared with Profession Steward. Its rank and level facts come from SkillUpForever (CMaNGOS classic-db and Forever corrections) and its trainer names from What's Training? Recipe Sources for Forever.
+https://github.com/cmangos/classic-db
+
+Approximate capital landmarks and named trainer locations were checked against the Forever edition of QuestieDB. Thanks to Logonz, the QuestieDB team, the Questie team and their contributors. Additional mailbox and service searches use Guide Steward's lookup routines against the player's installed QuestieDB or the existing SPF nearby catalogue.
+https://github.com/Questie/Questie
+
+Consumable classifications are shared with Macro Steward, generated for Forever client build 1.60.1.71346 with hotfixes.
+The shared Steward settings, profiles, themes and release reader are included in this addon. Third-party library notices are in LICENSE.txt.

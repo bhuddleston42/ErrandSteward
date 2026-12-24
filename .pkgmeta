@@ -1,0 +1,12 @@
+package-as: ErrandSteward
+enable-nolib-creation: no
+manual-changelog:
+  filename: RELEASE.md
+  markup-type: markdown
+ignore:
+  - .github
+  - .gitignore
+  - .gitattributes
+  - tests
+  - tools
+  - assets
