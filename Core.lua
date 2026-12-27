@@ -182,7 +182,11 @@ local function queue()
     dirty=true
     if queued or not E.frame then return end
     queued=true
-    C_Timer.After(.35,function() queued=false; E.Refresh() end)
+    C_Timer.After(.35,function()
+        queued=false
+        -- The position tick or a manual refresh may have consumed this batch.
+        if dirty then update(false) end
+    end)
 end
 local visits={MERCHANT_SHOW="vendor",BANKFRAME_OPENED="bank",MAIL_SHOW="mailbox",AUCTION_HOUSE_SHOW="auction"}
 events:RegisterEvent("ADDON_LOADED")
@@ -205,7 +209,11 @@ events:SetScript("OnEvent",function(self,event,name)
         local mail=MailStewardOrderAPI
         if mail and mail.OnOrdersChanged then pcall(mail.OnOrdersChanged,queue) end
         if mail and mail.OnOutgoingChanged then pcall(mail.OnOutgoingChanged,queue) end
-        if BagSteward and BagSteward.OnDecisionsChanged then pcall(BagSteward.OnDecisionsChanged,queue) end
+        if BagSteward and BagSteward.OnDecisionsChanged then
+            pcall(BagSteward.OnDecisionsChanged,function()
+                if not dirty and E.AdviceChanged() then queue() end
+            end)
+        end
         if ProfessionStewardAPI and ProfessionStewardAPI.OnMaterialPlansChanged then pcall(ProfessionStewardAPI.OnMaterialPlansChanged,queue) end
         self:SetScript("OnUpdate",function(_,dt)
             elapsed=elapsed+dt

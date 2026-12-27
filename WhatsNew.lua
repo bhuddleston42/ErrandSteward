@@ -1,6 +1,9 @@
 -- Generated from CHANGELOG.md by tools/release-notes.cjs --write.
 local addon, ns = ...
 local notes = {
+    {"version", "0.1.1"},
+    {"heading", "Fixed"},
+    {"item", "Fixed repeated pauses in town when Bag Steward refreshed unchanged advice. Mailbox suggestions now update once when a delivery changes."},
     {"version", "0.1.0"},
     {"heading", "New"},
     {"item", "See nearby repairs, supplies, profession training and mail while you're in town."},

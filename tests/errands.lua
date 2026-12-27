@@ -99,8 +99,37 @@ local function row(key)
 end
 E.Warn=function(_,err) error(err) end
 event("ADDON_LOADED","ErrandSteward")
+local decisionsChanged
+if arg[2]=="burst" then
+    BagSteward={OnDecisionsChanged=function(cb) decisionsChanged=cb end}
+end
 event("PLAYER_LOGIN")
 event("PLAYER_ENTERING_WORLD")
+if decisionsChanged then
+    local reviews,who=0,"Tailor"
+    stock={{itemID=2321,stackCount=7,hyperlink="link"}}
+    BagSteward.Decision=function()
+        return {verdict="Send to alt",altMaterial={name=who,count=7},item={name="Fine Thread"}}
+    end
+    MailStewardOrderAPI={OutgoingSuggestions=function()
+        reviews=reviews+1
+        return {{itemID=2321,bag=0,slot=1,count=7,recipient=who,link="link"}}
+    end}
+    E.Open("list")
+    for i=1,42 do decisionsChanged(); event("noop"); tick() end
+    check(reviews==1,"unchanged advice must not trigger outgoing reviews")
+    who="Smith"
+    decisionsChanged()
+    tick()
+    event("noop")
+    check(reviews==2 and row("outgoing:smith") and not row("outgoing:tailor"),
+        "recipient change is handled once even if movement precedes the timer")
+    stock={}
+    event("BAG_UPDATE_DELAYED")
+    check(not row("outgoing:smith"),"departed stacks are removed")
+    print("Idle scan burst and recipient changes passed",calls)
+    return
+end
 local f=E.frame
 check(f.visible and Settings.panel and E.broker)
 check(row("repair").place.approx and row("mail") and row("skill185") and row("drink") and row("food"))

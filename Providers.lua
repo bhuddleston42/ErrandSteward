@@ -147,6 +147,31 @@ local function outgoing(out,slots,covered,routed)
     end
 end
 
+-- Compare the decisions the checklist and outgoing review consume. A bag
+-- scan can finish without changing any of them. Fresh tables alone do not
+-- mean that mail needs to be valued again.
+local lastSlots
+local function decisionKey(row)
+    if not row then return "" end
+    local first=row.allocations and row.allocations[1]
+    local to=row.altEquipmentUpgrade or row.altBagUpgrade or row.altRecipe or row.altMaterial
+        or (first and first.claim and first.claim.recipient)
+    if type(to)~="table" then to=nil end
+    return table.concat({row.verdict or "",row.reason or "",row.split and 1 or 0,
+        row.ignored and 1 or 0,row.altMailExcluded and 1 or 0,row.vendor or "",
+        row.auctionNet or "",row.auctionGain or "",to and to.name or "",
+        to and to.count or "",to and to.slotName or "",row.item and row.item.name or ""},"\031")
+end
+function E.AdviceChanged()
+    if not (E.options.bags or E.options.mail) then return false end
+    local b=BagSteward
+    if not lastSlots or not (b and b.Decision) then return true end
+    for _,s in ipairs(lastSlots) do
+        if s.advice~=decisionKey(b.Decision(unpack(s,1,5))) then return true end
+    end
+    return false
+end
+
 local function advice(out,slots,covered,status,routed)
     local b=BagSteward
     if not (b and b.Decision) then return end
@@ -302,6 +327,13 @@ function E.Collect(city)
         end
     end
     if opt.supplies then collect(supplies,out,stock,totals,skip) end
+    lastSlots=nil
+    if (opt.bags or opt.mail) and BagSteward and BagSteward.Decision then
+        for _,s in ipairs(slots) do
+            s.advice=decisionKey(BagSteward.Decision(unpack(s,1,5)))
+        end
+        lastSlots=slots
+    end
     local routed={}
     if opt.mail then collect(outgoing,out,slots,covered,routed) end
     if opt.bags then collect(advice,out,slots,covered,status,routed) end
