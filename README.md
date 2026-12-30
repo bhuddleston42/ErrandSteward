@@ -49,6 +49,10 @@ Shortcuts include `/errands`, `/errands add`, `/errands settings` and `/errands 
 
 The panel, Profiles and What's New use Daylight, Ellesmere UI or ForeverForge UI styling when available. On the standard Blizzard UI they use familiar WoW controls.
 
+## Report an issue
+
+[Report an issue on GitHub](https://github.com/bhuddleston42/ErrandSteward/issues). Include your addon version, what you did, and what happened. Remove personal details from screenshots and error messages.
+
 ## Credits
 
 Thanks to the Questie and QuestieDB contributors for service locations, SkillUpForever and What's Training? for profession data, and the authors of LibStub, CallbackHandler and LibDataBroker. See DATA-CREDITS.txt and LICENSE.txt.
